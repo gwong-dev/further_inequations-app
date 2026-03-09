@@ -12,130 +12,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Meriden School Colours */
-            --primary: #002244; /* Meriden Navy */
-            --secondary: #EAAA00; /* Meriden Gold */
+            var(--primary): #002244; 
+            --primary: #002244;
+            --secondary: #EAAA00; 
             --primary-light: #003366;
-            
             --bg: #f4f6f8; 
             --surface: #ffffff;
             --text: #222222; 
             --border: #cccccc; 
             --error: #d32f2f; 
             --success: #2e7d32;
-
-            /* Typography */
             --font-heading: 'Merriweather', serif;
             --font-body: 'Open Sans', sans-serif;
         }
-        body { 
-            font-family: var(--font-body); 
-            background: var(--bg); 
-            color: var(--text); 
-            padding: 20px; 
-            line-height: 1.6; 
-        }
-        .container { 
-            max-width: 900px; 
-            margin: auto; 
-            background: var(--surface); 
-            padding: 30px; 
-            border-radius: 10px; 
-            box-shadow: 0 6px 15px rgba(0,34,68,0.1); 
-            border-top: 6px solid var(--primary);
-        }
-        h1, h2 { 
-            font-family: var(--font-heading); 
-            color: var(--primary); 
-        }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: auto; background: var(--surface); padding: 30px; border-radius: 10px; box-shadow: 0 6px 15px rgba(0,34,68,0.1); border-top: 6px solid var(--primary); }
+        h1, h2 { font-family: var(--font-heading); color: var(--primary); }
         h1 { border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
         h2 { margin-top: 0; }
         
         .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid var(--primary); }
-        .tab { 
-            padding: 10px 20px; 
-            cursor: pointer; 
-            background: #e9ecef; 
-            border: 1px solid var(--border); 
-            border-bottom: none; 
-            margin-right: 5px; 
-            border-radius: 5px 5px 0 0; 
-            font-weight: 600;
-            color: var(--primary);
-            transition: 0.2s;
-        }
+        .tab { padding: 10px 20px; cursor: pointer; background: #e9ecef; border: 1px solid var(--border); border-bottom: none; margin-right: 5px; border-radius: 5px 5px 0 0; font-weight: 600; color: var(--primary); transition: 0.2s; }
         .tab:hover { background: #dce1e6; }
-        .tab.active { 
-            background: var(--surface); 
-            color: var(--primary);
-            border: 2px solid var(--primary); 
-            border-bottom: 2px solid var(--surface); 
-            margin-bottom: -2px; 
-            border-top: 4px solid var(--secondary); /* Gold accent on active tab */
-        }
+        .tab.active { background: var(--surface); color: var(--primary); border: 2px solid var(--primary); border-bottom: 2px solid var(--surface); margin-bottom: -2px; border-top: 4px solid var(--secondary); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         .card { background: #fdfdfd; padding: 25px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);}
         
-        button { 
-            background-color: var(--primary); 
-            color: white; 
-            border: 2px solid var(--primary); 
-            padding: 10px 18px; 
-            cursor: pointer; 
-            border-radius: 5px; 
-            font-size: 15px; 
-            font-weight: 600;
-            margin-top: 10px; 
-            transition: all 0.2s; 
-            font-family: var(--font-body);
-        }
+        button { background-color: var(--primary); color: white; border: 2px solid var(--primary); padding: 10px 18px; cursor: pointer; border-radius: 5px; font-size: 15px; font-weight: 600; margin-top: 10px; transition: all 0.2s; font-family: var(--font-body); }
         button:hover { background-color: var(--primary-light); }
-        
-        button.hint-btn { 
-            background-color: var(--surface); 
-            color: var(--primary); 
-            border: 2px solid var(--secondary); 
-        }
-        button.hint-btn:hover { 
-            background-color: var(--secondary); 
-            color: var(--primary); 
-        }
-
-        button.new-prob-btn {
-            background-color: #6c757d;
-            border-color: #6c757d;
-        }
+        button.hint-btn { background-color: var(--surface); color: var(--primary); border: 2px solid var(--secondary); }
+        button.hint-btn:hover { background-color: var(--secondary); color: var(--primary); }
+        button.new-prob-btn { background-color: #6c757d; border-color: #6c757d; }
         button.new-prob-btn:hover { background-color: #5a6268; }
 
-        input[type="text"], input[type="number"] { 
-            padding: 8px; 
-            font-size: 16px; 
-            width: 65px; 
-            text-align: center; 
-            margin: 0 5px; 
-            border: 1px solid #aaa; 
-            border-radius: 4px; 
-            font-family: var(--font-body);
-        }
-        input[type="text"]:focus, input[type="number"]:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 5px rgba(234, 170, 0, 0.5);
-        }
+        input[type="text"], input[type="number"] { padding: 8px; font-size: 16px; width: 65px; text-align: center; margin: 0 5px; border: 1px solid #aaa; border-radius: 4px; font-family: var(--font-body); }
+        input[type="text"]:focus, input[type="number"]:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 5px rgba(234, 170, 0, 0.5); }
 
         .feedback { font-weight: 600; margin-top: 15px; padding: 12px; border-radius: 5px; display: none; }
         .feedback.correct { background: #e8f5e9; color: var(--success); display: block; border-left: 5px solid var(--success); }
         .feedback.incorrect { background: #ffebee; color: var(--error); display: block; border-left: 5px solid var(--error); }
         .hint-box { background: #fffcf0; color: #5a4a00; padding: 12px; margin-top: 15px; border-radius: 5px; border-left: 5px solid var(--secondary); display: none; }
         
-        /* Specific Layouts */
         .flex-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
         canvas { max-width: 100%; margin-top: 15px; background: white; border-radius: 5px; }
         #chart-container { width: 100%; height: 300px; display: none; margin-top: 20px; }
         #number-line-container { width: 100%; height: 100px; display: none; margin-top: 20px; }
         
-        /* Sign Table */
         table.sign-table { width: 100%; border-collapse: collapse; margin-top: 15px; display: none; background: white; }
         table.sign-table th, table.sign-table td { border: 1px solid var(--border); padding: 12px; text-align: center; }
         table.sign-table th { background: var(--primary); color: white; font-family: var(--font-heading); }
@@ -158,15 +81,15 @@
     <div id="6a-abs" class="tab-content active">
         <div class="card">
             <h2>Absolute Value Inequations</h2>
-            <p>Solve the inequation algebraically. Remember to check for edge cases where there might be no solution!</p>
+            <p>Solve the inequation algebraically. Remember to check for edge cases where there might be no solution or all real solutions!</p>
             <div id="abs-problem" style="font-size: 1.5em; margin: 20px 0; text-align: center; color: var(--primary);"></div>
             
+            <div id="abs-input-area" class="flex-row" style="justify-content: center; margin-bottom: 20px; font-size: 1.2em;">
+                </div>
+
             <div class="flex-row" style="justify-content: center; margin-bottom: 20px;">
-                <input type="number" id="abs-ans-lower" placeholder="Min" step="any"> 
-                <span id="abs-ineq-signs" style="font-weight: bold;">\( < x < \)</span> 
-                <input type="number" id="abs-ans-upper" placeholder="Max" step="any">
-                <span style="margin: 0 15px; font-style: italic;">OR</span>
                 <label style="font-weight: 600;"><input type="checkbox" id="abs-no-solution" onchange="toggleAbsInputs()"> No Solution</label>
+                <label style="font-weight: 600; margin-left: 20px;"><input type="checkbox" id="abs-all-reals" onchange="toggleAbsInputs()"> All Real x</label>
             </div>
 
             <div class="flex-row" style="justify-content: center;">
@@ -231,8 +154,8 @@
 </div>
 
 <script>
-    // System Utilities
     let chartInstance = null;
+
     function switchTab(tabId) {
         document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -240,7 +163,11 @@
         event.target.classList.add('active');
     }
 
-    function renderMath() { if (window.MathJax) MathJax.typesetPromise(); }
+    function renderMath() { 
+        if (window.MathJax) {
+            MathJax.typesetPromise().catch((err) => console.log('MathJax error:', err));
+        }
+    }
 
     // --- 6A: ABSOLUTE VALUE LOGIC ---
     let absData = { hints: [], hintIndex: 0 };
@@ -248,28 +175,61 @@
     function generateAbsProblem() {
         let a = Math.floor(Math.random() * 3) + 1;
         let b = Math.floor(Math.random() * 10) - 5;
-        let k = Math.random() > 0.8 ? Math.floor(Math.random() * -5) - 1 : Math.floor(Math.random() * 5) * a + a; 
         
-        absData = { a, b, k, hasSolution: k > 0, hintIndex: 0 };
-        if (absData.hasSolution) {
+        // Randomize operator: <, <=, >, >=
+        let ops = ['<', '\\le', '>', '\\ge'];
+        let opIdx = Math.floor(Math.random() * 4);
+        let op = ops[opIdx];
+        let isGreaterThan = opIdx >= 2;
+        let isInclusive = opIdx % 2 === 1;
+
+        // 20% chance for an edge case (k < 0)
+        let k = Math.random() > 0.8 ? -(Math.floor(Math.random() * 5) + 1) : Math.floor(Math.random() * 5) * a + a; 
+        
+        let hasSolution = true;
+        let allReals = false;
+
+        if (k < 0) {
+            if (isGreaterThan) allReals = true;
+            else hasSolution = false;
+        }
+
+        absData = { a, b, k, op, isGreaterThan, isInclusive, hasSolution, allReals, hintIndex: 0 };
+        
+        if (hasSolution && !allReals) {
             absData.lower = (-k - b) / a;
             absData.upper = (k - b) / a;
         }
 
-        absData.hints = [
-            "Method 1: Try rewriting $|ax+b| < k$ as $-k < ax+b < k$.",
-            k <= 0 ? "Wait, can an absolute value (distance) ever be strictly less than a negative number?" : "Isolate x by subtracting " + b + " from all parts, then divide by " + a + ".",
-            k <= 0 ? "Distance is always ≥ 0. Therefore, this is impossible." : `You should end up with ${absData.lower} < x < ${absData.upper}.`
-        ];
+        // Generate Math String, handling b=0 properly
+        let termX = a === 1 ? 'x' : `${a}x`;
+        let termB = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+        document.getElementById('abs-problem').innerHTML = `\\( |${termX}${termB}| ${op} ${k} \\)`;
 
-        let bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
-        let aStr = a === 1 ? '' : a;
-        document.getElementById('abs-problem').innerHTML = `\\( |${aStr}x ${bStr}| < ${k} \\)`;
+        // Setup dynamic inputs
+        let html = '';
+        let signL = isInclusive ? '\\le' : '<';
+        let signG = isInclusive ? '\\ge' : '>';
+        
+        if (isGreaterThan) {
+            html = `\\( x ${signL} \\) <input type="number" id="abs-ans-lower" step="any"> 
+                    <span style="margin: 0 15px; font-weight: bold;">OR</span> 
+                    \\( x ${signG} \\) <input type="number" id="abs-ans-upper" step="any">`;
+        } else {
+            html = `<input type="number" id="abs-ans-lower" step="any"> \\( ${signL} x ${signL} \\) <input type="number" id="abs-ans-upper" step="any">`;
+        }
+        document.getElementById('abs-input-area').innerHTML = html;
+
+        // Hints
+        absData.hints = [
+            `Method 1: Try applying the definition of absolute value. For \\( |X| ${op} ${k} \\), rewrite it appropriately into standard inequations.`,
+            k < 0 ? (isGreaterThan ? "An absolute value (distance) is ALWAYS \\( \\ge 0 \\). So is it always greater than a negative number?" : "An absolute value is ALWAYS \\( \\ge 0 \\). Can it be less than a negative number?") : `Isolate \\( x \\) by reversing the operations.`,
+            k < 0 ? (isGreaterThan ? "The statement is true for All Real \\( x \\)." : "Therefore, there is No Solution.") : `You should find the boundaries are \\( ${absData.lower} \\) and \\( ${absData.upper} \\).`
+        ];
         
         resetUI('abs');
-        document.getElementById('abs-ans-lower').disabled = false;
-        document.getElementById('abs-ans-upper').disabled = false;
         document.getElementById('abs-no-solution').checked = false;
+        document.getElementById('abs-all-reals').checked = false;
         document.getElementById('visualize-btn').style.display = 'none';
         document.getElementById('chart-container').style.display = 'none';
         document.getElementById('number-line-container').style.display = 'none';
@@ -280,22 +240,34 @@
 
     function toggleAbsInputs() {
         let noSol = document.getElementById('abs-no-solution').checked;
-        document.getElementById('abs-ans-lower').disabled = noSol;
-        document.getElementById('abs-ans-upper').disabled = noSol;
+        let allReals = document.getElementById('abs-all-reals').checked;
+        let disabled = noSol || allReals;
+        
+        if (document.getElementById('abs-ans-lower')) document.getElementById('abs-ans-lower').disabled = disabled;
+        if (document.getElementById('abs-ans-upper')) document.getElementById('abs-ans-upper').disabled = disabled;
     }
 
     function checkAbsProblem() {
         let noSol = document.getElementById('abs-no-solution').checked;
-        let lower = parseFloat(document.getElementById('abs-ans-lower').value);
-        let upper = parseFloat(document.getElementById('abs-ans-upper').value);
+        let allReals = document.getElementById('abs-all-reals').checked;
+        let lowerInput = document.getElementById('abs-ans-lower') ? parseFloat(document.getElementById('abs-ans-lower').value) : null;
+        let upperInput = document.getElementById('abs-ans-upper') ? parseFloat(document.getElementById('abs-ans-upper').value) : null;
 
         if (!absData.hasSolution) {
             if (noSol) { showFeedback('abs', "Correct! An absolute value cannot be less than a negative number.", true); } 
             else { showFeedback('abs', "Incorrect. Look closely at the right-hand side. Can a distance be negative?", false); }
+        } else if (absData.allReals) {
+            if (allReals) { showFeedback('abs', "Correct! An absolute value is always greater than or equal to zero, so it is always greater than a negative number.", true); }
+            else { showFeedback('abs', "Incorrect. Look closely at the right-hand side. When is distance greater than a negative number?", false); }
         } else {
-            if (noSol) { showFeedback('abs', "Incorrect. This absolute value equation does have a valid range.", false); } 
-            else if (lower === absData.lower && upper === absData.upper) {
+            if (noSol || allReals) { 
+                showFeedback('abs', "Incorrect. This absolute value equation does have a specific valid range.", false); 
+            } else if (lowerInput === absData.lower && upperInput === absData.upper) {
                 showFeedback('abs', "Correct! Spot on.", true);
+                
+
+[Image of absolute value inequality on a number line]
+
                 document.getElementById('visualize-btn').style.display = 'block';
             } else {
                 showFeedback('abs', `Incorrect. Try using the hint button to check your steps.`, false);
@@ -303,7 +275,7 @@
         }
     }
 
-    // Graphing and Number Line Visuals
+    // Graphing Visuals
     function showVisuals() {
         document.getElementById('chart-container').style.display = 'block';
         document.getElementById('number-line-container').style.display = 'block';
@@ -358,11 +330,26 @@
 
         let x1 = 50 + (absData.lower - minDraw) * scale;
         let x2 = 50 + (absData.upper - minDraw) * scale;
-        ctx.beginPath(); ctx.moveTo(x1, h/2); ctx.lineTo(x2, h/2);
-        ctx.strokeStyle = '#002244'; ctx.lineWidth = 6; ctx.stroke(); // Meriden Navy for the solution line
         
-        ctx.beginPath(); ctx.arc(x1, h/2, 5, 0, 2*Math.PI); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
-        ctx.beginPath(); ctx.arc(x2, h/2, 5, 0, 2*Math.PI); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#002244'; ctx.lineWidth = 6; 
+        
+        if (absData.isGreaterThan) {
+            // Draw lines outward
+            ctx.beginPath(); ctx.moveTo(20, h/2); ctx.lineTo(x1, h/2); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x2, h/2); ctx.lineTo(w-20, h/2); ctx.stroke();
+        } else {
+            // Draw line between
+            ctx.beginPath(); ctx.moveTo(x1, h/2); ctx.lineTo(x2, h/2); ctx.stroke();
+        }
+        
+        // Draw circles (filled if inclusive, open if exclusive)
+        ctx.beginPath(); ctx.arc(x1, h/2, 5, 0, 2*Math.PI); 
+        ctx.fillStyle = absData.isInclusive ? '#002244' : '#fff'; 
+        ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+        
+        ctx.beginPath(); ctx.arc(x2, h/2, 5, 0, 2*Math.PI); 
+        ctx.fillStyle = absData.isInclusive ? '#002244' : '#fff'; 
+        ctx.fill(); ctx.stroke();
     }
 
     // --- 6A: DENOMINATOR LOGIC ---
@@ -372,26 +359,31 @@
         let b = Math.floor(Math.random() * 8) - 4;
         let c = Math.floor(Math.random() * 3) + 1;
         
-        denomData = { a, b, c, expr: b >= 0 ? `x - ${b}` : `x + ${Math.abs(b)}`, hintIndex: 0 };
-        let op = b >= 0 ? '-' : '+';
-        let bAbs = Math.abs(b);
+        // Handle b=0 perfectly
+        let denomDisplay = b === 0 ? 'x' : `x ${b > 0 ? '- ' + b : '+ ' + Math.abs(b)}`;
+        let ansString = b === 0 ? 'x' : `x${b > 0 ? '-' + b : '+' + Math.abs(b)}`;
         
-        denomData.ans = `x${op}${bAbs}`;
+        denomData = { a, b, c, expr: ansString, ans: ansString, hintIndex: 0 };
+        
         denomData.hints = [
             "We must multiply by a strictly positive quantity to prevent the inequality sign from flipping.",
             "What is the square of the denominator?",
             "Step 2 WARNING: Once you multiply, do NOT expand the brackets! Re-factoring will be much easier if you leave them unexpanded."
         ];
 
-        document.getElementById('denom-problem').innerHTML = `\\( \\frac{${a}}{x ${op} ${bAbs}} \\ge ${c} \\)`;
+        document.getElementById('denom-problem').innerHTML = `\\( \\frac{${a}}{${denomDisplay}} \\ge ${c} \\)`;
         resetUI('denom');
         renderMath();
     }
 
     function checkDenomStep1() {
         let input = document.getElementById('denom-step1').value.replace(/\s/g, '');
-        if (input === denomData.ans) {
-            showFeedback('denom', "Correct! By multiplying by the square, we guarantee we are multiplying by a positive number, preserving the inequality sign.", true);
+        // Allow with or without brackets
+        if (input === denomData.ans || input === `(${denomData.ans})`) {
+            // Render the resultant quadratic!
+            let nextLine = `\\( ${denomData.a}(${denomData.expr}) \\ge ${denomData.c}(${denomData.expr})^2 \\)`;
+            showFeedback('denom', `Correct! By multiplying by \\( (${denomData.expr})^2 \\), the inequality becomes:<br><br><div style="text-align:center; font-size:1.3em; margin: 15px 0;">${nextLine}</div>Now solve this quadratic inequality!`, true);
+            renderMath(); // Crucial to render the newly injected math
         } else {
             showFeedback('denom', `Incorrect. Look closely at the denominator.`, false);
         }
@@ -431,18 +423,18 @@
         let headers = document.getElementById('sign-headers');
         let inputs = document.getElementById('sign-inputs');
         
-        headers.innerHTML = '<th>x</th>';
-        inputs.innerHTML = '<td><strong>f(x) sign</strong></td>';
+        headers.innerHTML = '<th>\\( x \\)</th>';
+        inputs.innerHTML = '<td><strong>\\( f(x) \\) sign</strong></td>';
         
         let p1 = signData.pts[0];
         let p2 = signData.pts[1];
         
         let cols = [
-            { label: `x < ${p1}`, test: p1 - 1 },
-            { label: `${p1}`, isPoint: true, val: p1 },
-            { label: `${p1} < x < ${p2}`, test: (p1+p2)/2 },
-            { label: `${p2}`, isPoint: true, val: p2 },
-            { label: `x > ${p2}`, test: p2 + 1 }
+            { label: `\\( x < ${p1} \\)`, test: p1 - 1 },
+            { label: `\\( ${p1} \\)`, isPoint: true, val: p1 },
+            { label: `\\( ${p1} < x < ${p2} \\)`, test: (p1+p2)/2 },
+            { label: `\\( ${p2} \\)`, isPoint: true, val: p2 },
+            { label: `\\( x > ${p2} \\)`, test: p2 + 1 }
         ];
 
         signData.expectedSigns = [];
@@ -467,7 +459,7 @@
 
         grid.style.display = 'table';
         document.getElementById('check-table-btn').style.display = 'block';
-        renderMath();
+        renderMath(); // Re-render to catch math in headers/cells
     }
 
     function toggleSign(btn) {
@@ -486,7 +478,8 @@
         if(correct) {
             showFeedback('sign', "Excellent! Your table of signs is completely correct. You can now use this to sketch the graph or solve inequalities.", true);
         } else {
-            showFeedback('sign', "Not quite. Pick a test point in the interval, plug it into f(x), and check if the result is positive or negative.", false);
+            showFeedback('sign', "Not quite. Pick a test point in the interval, plug it into \\( f(x) \\), and check if the result is positive or negative.", false);
+            renderMath();
         }
     }
 
@@ -498,7 +491,7 @@
             hintBox.innerHTML += `<div><strong>Hint ${data.hintIndex + 1}:</strong> ${data.hints[data.hintIndex]}</div>`;
             data.hintIndex++;
             hintBox.style.display = 'block';
-            renderMath();
+            renderMath(); // Render any math injected in the hints
         }
     }
 
